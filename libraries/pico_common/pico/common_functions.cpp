@@ -32,6 +32,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
 #include "dnsserver/dnsserver.h"
 
 #include "command_mqtt_manager.h"
+#include "command_request_handler.h"
 #include "mcp_server.h"
 
 // The linker checks the firmware fits its slot (build_id.ld).
@@ -186,6 +187,7 @@ int main()
         }
 
         McpServer::get().update(now_us);
+        CommandRequestHandler::update(now_us);
         
         app.on_update(now_us);
 

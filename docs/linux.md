@@ -32,4 +32,4 @@ The first start is unconfigured, like a new board, open the page and configure w
 Hardware is unavailable on PC, hardware libraries are mocked
 LWIP is replaced with some quick generated code
 Mbedtls is kept the same but linked directly
-
+USB devices are passed through with `--usb`

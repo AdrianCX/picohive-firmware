@@ -27,6 +27,8 @@ static unsigned int HTTP_BODY_LEN = 0;
 static bool AUTH_REQUIRED = false;
 static const uint32_t FRAME_OVERHEAD = 16;
 
+CommandRequestHandler *CommandRequestHandler::s_first = nullptr;
+
 void CommandRequestHandler::set_config(const uint8_t *http_body, unsigned int body_len)
 {
     HTTP_BODY = http_body;
@@ -59,10 +61,45 @@ CommandRequestHandler::CommandRequestHandler(void *arg, bool tls)
     addWantedHeader("Sec-WebSocket-Key");
     addWantedHeader("Origin");
     addWantedHeader("Host");
+
+    m_next = s_first;
+    if (s_first != nullptr)
+    {
+        s_first->m_prev = this;
+    }
+    s_first = this;
+}
+
+void CommandRequestHandler::update(uint64_t now_us)
+{
+    CommandRequestHandler *handler = s_first;
+    while (handler != nullptr)
+    {
+        CommandRequestHandler *next = handler->m_next;
+
+        if ((handler->m_ws != nullptr) && (handler->m_ws->dispatcher.is_sending() || handler->m_ws->dispatcher.has_queued()) && (handler->link_space() > 0) && !handler->m_ws->dispatcher.dispatch_sent())
+        {
+            handler->close();
+        }
+
+        handler = next;
+    }
 }
 
 CommandRequestHandler::~CommandRequestHandler()
 {
+    if (m_prev != nullptr)
+    {
+        m_prev->m_next = m_next;
+    }
+    else if (s_first == this)
+    {
+        s_first = m_next;
+    }
+    if (m_next != nullptr)
+    {
+        m_next->m_prev = m_prev;
+    }
     if (m_ws != nullptr)
     {
         m_ws->dispatcher.abort("the websocket closed");

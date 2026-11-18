@@ -4,7 +4,7 @@
 # Driven by run_via_podman.sh / run_via_docker.sh.
 #
 #   run_via_podman.sh [--valgrind | --gdb] [--net | --ip ADDR] [--network NAME] [--publish]
-#                     [--root] [--program NAME] [--no-trace-stdout] [app directory] [-- program options]
+#                     [--root] [--program NAME] [--no-trace-stdout] [--usb] [app directory] [-- program options]
 #
 # Log: the program gets --trace-stdout, so every trace() line shows here.
 #   --no-trace-stdout   only crashes and exits (also accepted after --).
@@ -31,6 +31,7 @@
 #                browser included. The program still runs as you, its files stay
 #                yours. Root has its own images: the first run builds it there.
 #                Docker is rootful already, --root changes nothing for it.
+#   --usb        pass /dev/bus/usb through, for libraries driving USB devices
 #
 # valgrind runs with --leak-check=full --track-origins=yes; VALGRIND_ARGS adds options.
 
@@ -47,6 +48,7 @@ PUBLISH=0
 ROOT=0
 PROGRAM_NAME=""
 TRACE_STDOUT=1
+USB=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --valgrind) TOOL=valgrind; shift ;;
@@ -58,6 +60,7 @@ while [ $# -gt 0 ]; do
         --root) ROOT=1; shift ;;
         --program) PROGRAM_NAME="$2"; shift 2 ;;
         --no-trace-stdout) TRACE_STDOUT=0; shift ;;
+        --usb) USB=1; shift ;;
         --) shift; break ;;
         -*) echo "unknown option $1 (program options go after --)" >&2; exit 1 ;;
         *) GIVEN="$1"; shift ;;
@@ -86,7 +89,7 @@ else
 fi
 
 if [ -z "${APP_ROOT}" ] || ! grep -q "pico_os_pre_project" "${APP_ROOT}/CMakeLists.txt" 2>/dev/null; then
-    echo "Usage: run_via_${CONTAINER_RUNTIME}.sh [--valgrind | --gdb] [--net | --ip ADDR] [--network NAME] [--publish] [--root] [--program NAME] [--no-trace-stdout] [app directory] [-- program options]"
+    echo "Usage: run_via_${CONTAINER_RUNTIME}.sh [--valgrind | --gdb] [--net | --ip ADDR] [--network NAME] [--publish] [--root] [--program NAME] [--no-trace-stdout] [--usb] [app directory] [-- program options]"
     exit 1
 fi
 
@@ -200,6 +203,17 @@ fi
 if [ "${TOOL}" = "gdb" ]; then
     RUN_ARGS+=(--cap-add=SYS_PTRACE --security-opt seccomp=unconfined)
 fi
+if [ "${USB}" = "1" ]; then
+    # SELinux (Fedora) keeps containers off the host's device nodes otherwise.
+    RUN_ARGS+=(--device /dev/bus/usb --security-opt label=disable)
+    if [ "${CONTAINER_RUNTIME}" = "podman" ]; then
+        # Keep the host's group memberships, so a node shared with a group stays usable.
+        RUN_ARGS+=(--group-add keep-groups)
+    fi
+fi
+while IFS='=' read -r name _; do
+    RUN_ARGS+=(-e "${name}")
+done < <(env | grep '^UVC_' || true)
 
 if "${RT[@]}" image exists local_build_pico_os_linux 2>/dev/null; then
     echo "[run] checking the local_build_pico_os_linux image against linux.Dockerfile"

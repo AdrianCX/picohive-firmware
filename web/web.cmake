@@ -59,10 +59,13 @@ function(pico_os_web_page TARGET PAGE_YAML)
 
     add_custom_command(
         OUTPUT ${HTML}
-        COMMAND python3 ${PICO_OS_PATH}/web/build_web_page.py ${PAGE_YAML} -o ${HTML}
+        COMMAND python3 ${PICO_OS_PATH}/web/build_web_page.py ${PAGE_YAML} -o ${HTML} --depfile ${HTML}.d
                 "--libraries=$<JOIN:$<TARGET_PROPERTY:${TARGET},LINK_LIBRARIES>,$<COMMA>>"
         COMMENT "Building the web page from ${PAGE_YAML}"
         DEPENDS ${WEB_SOURCES} ${PICO_OS_PATH}/web/build_web_page.py
+        # Every file the page was built from, also feature folders outside the
+        # page's own (add_tab: camera: ../../libraries/x/web).
+        DEPFILE ${HTML}.d
         VERBATIM)
     add_custom_command(
         OUTPUT ${HEADER}

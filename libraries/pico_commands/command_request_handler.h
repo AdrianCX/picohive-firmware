@@ -45,6 +45,7 @@ public:
     static void create(void *arg, bool tls);
 
     static void require_auth(bool required);
+    static void update(uint64_t now_us);
 
     CommandRequestHandler(void *arg, bool tls);
     virtual ~CommandRequestHandler();
@@ -96,4 +97,8 @@ private:
     };
 
     WebSocketState *m_ws = nullptr;
+
+    CommandRequestHandler *m_next = nullptr;
+    CommandRequestHandler *m_prev = nullptr;
+    static CommandRequestHandler *s_first;
 };

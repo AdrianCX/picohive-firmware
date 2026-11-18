@@ -18,6 +18,8 @@ function onMessage(path, fn) { MESSAGE_HANDLERS[path] = fn; }
 // A command that streams its answer (streams_output on the board) sends
 // "<path>\0<total bytes>", then the body in pieces: fn gets it whole.
 function onStreamedMessage(path, fn) { STREAMED[path] = true; MESSAGE_HANDLERS[path] = fn; }
+// The same for a binary answer (a JPEG, say): fn gets a Blob, never decoded as text.
+function onStreamedBlob(path, fn) { STREAMED[path] = "blob"; MESSAGE_HANDLERS[path] = fn; }
 function onConfigLoaded(fn) { CONFIG_LOADED_HOOKS.push(fn); }
 // Before a save: fn(config) can change what is sent, or return false to stop it
 // (after saying why, e.g. with hudToast).
@@ -176,55 +178,65 @@ class WebSocketHandler {
                 : (this.lastError || T("err.refused")));
         });
 
+        // Messages are read in the order they came: a streamed answer's pieces
+        // must not overtake its "<path>\0<total>" announcement.
+        var inbox = Promise.resolve();
+
         sock.addEventListener("message", (event) => {
-            console.log("Message from server ", event.data);
-            console.log(event.data);
+            var data = event.data;
+            inbox = inbox.then(() => this.onWireMessage(data)).catch((err) => console.log("message handling failed", err));
+        });
+    }
 
-            var reader = new FileReader();
+    async onWireMessage(data) {
+        // A binary streamed answer (onStreamedBlob) is kept as Blobs.
+        if (this.streamIn && this.streamIn.blob) {
+            this.streamIn.parts.push(data);
+            this.streamIn.left -= data.size;
+            if (this.streamIn.left > 0) return;
+            var done = this.streamIn;
+            this.streamIn = null;
+            MESSAGE_HANDLERS[done.path](new Blob(done.parts, { type: "image/jpeg" }));
+            return;
+        }
 
-            reader.onload = () => {
-                var text = reader.result;
-                console.log("Result: " + text);
+        var text = await data.text();
 
-                // A streamed answer (onStreamedMessage) is gathered here, then
-                // handled below as if it had come whole.
-                if (this.streamIn) {
-                    this.streamIn.parts.push(text);
-                    this.streamIn.left -= event.data.size;
-                    if (this.streamIn.left > 0) return;
-                    text = this.streamIn.path + "\0" + this.streamIn.parts.join("");
-                    this.streamIn = null;
-                } else {
-                    var head = text.indexOf("\0");
-                    var start = (head > 0) ? text.substring(0, head) : "";
-                    if (STREAMED[start] && /^\d+$/.test(text.substring(head + 1))) {
-                        var total = Number(text.substring(head + 1));
-                        if (total > 0) {
-                            this.streamIn = { path: start, left: total, parts: [] };
-                            return;
-                        }
-                        text = start + "\0";
-                    }
-                }
-
-                // Every answer is "<path>" then a NUL then its body. One with a
-                // handler (see onMessage) goes to it - the config fills the form,
-                // a feature's status fills its box; anything else - a command
-                // saying how it went - is shown, not parsed.
-                var nul = text.indexOf('\0');
-                var path = (nul < 0) ? text : text.substring(0, nul);
-                var body = (nul < 0) ? "" : text.substring(nul + 1);
-
-                if (MESSAGE_HANDLERS[path]) {
-                    MESSAGE_HANDLERS[path](body);
+        // A streamed answer (onStreamedMessage) is gathered here, then
+        // handled below as if it had come whole.
+        if (this.streamIn) {
+            this.streamIn.parts.push(text);
+            this.streamIn.left -= data.size;
+            if (this.streamIn.left > 0) return;
+            text = this.streamIn.path + "\0" + this.streamIn.parts.join("");
+            this.streamIn = null;
+        } else {
+            var head = text.indexOf("\0");
+            var start = (head > 0) ? text.substring(0, head) : "";
+            if (STREAMED[start] && /^\d+$/.test(text.substring(head + 1))) {
+                var total = Number(text.substring(head + 1));
+                if (total > 0) {
+                    this.streamIn = { path: start, left: total, parts: [], blob: STREAMED[start] === "blob" };
                     return;
                 }
+                text = start + "\0";
+            }
+        }
 
-                hudToast("ok", (nul < 0) ? text : path + ": " + body);
-            };
+        // Every answer is "<path>" then a NUL then its body. One with a
+        // handler (see onMessage) goes to it - the config fills the form,
+        // a feature's status fills its box; anything else - a command
+        // saying how it went - is shown, not parsed.
+        var nul = text.indexOf('\0');
+        var path = (nul < 0) ? text : text.substring(0, nul);
+        var body = (nul < 0) ? "" : text.substring(nul + 1);
 
-            reader.readAsText(event.data);
-        });
+        if (MESSAGE_HANDLERS[path]) {
+            MESSAGE_HANDLERS[path](body);
+            return;
+        }
+
+        hudToast("ok", (nul < 0) ? text : path + ": " + body);
     }
 
     // Every in flight command dies with the socket it was riding on.

@@ -24,6 +24,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
 #include "config_store.h"
 
 #include "command_mqtt_manager.h"
+#include "command_request_handler.h"
 #include "mcp_server.h"
 
 AppConfig app = {};
@@ -132,6 +133,8 @@ static int run(void *)
         }
 
         McpServer::get().update(now_us);
+
+        CommandRequestHandler::update(now_us);
 
         app.on_update(now_us);
 
