@@ -8,7 +8,7 @@ Each app describes its page in `src/web/page.yaml`. The build turns that into on
 name: "Thermostat"           # page title
 
 config:                      # the Config tab (General and Server are always there)
-  telegram: on               # built-in sections: telegram, calendar, openai, mcp
+  telegram: on               # built-in sections: telegram, calendar, openai, mcp, motors
   add_section:               # your own settings, read in on_config_update()
     app:
       label: Heating

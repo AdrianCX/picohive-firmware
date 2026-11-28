@@ -15,6 +15,10 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
 #include "mcp_server.h"
 #include "ws_frame_reader.h"
 
+#ifndef WS_COMMAND_SLOTS
+#define WS_COMMAND_SLOTS 1
+#endif
+
 class CommandRequestHandler;
 
 class WsCommandContext : public CommandContext
@@ -91,7 +95,7 @@ private:
         WebSocketState(CommandRequestHandler *handler);
 
         WsCommandContext context;
-        CommandSlot slots[1];
+        CommandSlot slots[WS_COMMAND_SLOTS];
         CommandDispatcher dispatcher;
         WsFrameReader reader;
     };

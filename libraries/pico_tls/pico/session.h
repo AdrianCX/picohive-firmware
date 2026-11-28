@@ -86,6 +86,8 @@ public:
 
     void *get_pcb() { return m_pcb; }
 private:
+    u16_t send_room();
+
     static err_t lwip_connected(void *arg, struct altcp_pcb *pcb, err_t err);
     static err_t lwip_recv(void *arg, struct altcp_pcb *pcb, struct pbuf *p, err_t err);
     static err_t lwip_sent(void *arg, struct altcp_pcb *pcb, u16_t len);

@@ -36,6 +36,26 @@ bool PicoHelper::parse_number(std::string_view text, uint32_t& value)
     return true;
 }
 
+bool PicoHelper::parse_signed(std::string_view text, int32_t& value)
+{
+    bool negative = !text.empty() && (text[0] == '-');
+
+    if (!text.empty() && ((text[0] == '-') || (text[0] == '+')))
+    {
+        text.remove_prefix(1);
+    }
+
+    uint32_t magnitude = 0;
+
+    if (!parse_number(text, magnitude))
+    {
+        return false;
+    }
+
+    value = negative ? -(int32_t)magnitude : (int32_t)magnitude;
+    return true;
+}
+
 int PicoHelper::hex_value(char c)
 {
     if (c >= '0' && c <= '9') return c - '0';

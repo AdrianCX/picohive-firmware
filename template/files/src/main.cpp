@@ -34,8 +34,9 @@ SOFTWARE.
 #include "command_request_handler.h"
 #include "general_config.h"
 
-// With pico_telegram / pico_calendar_commands linked in CMakeLists.txt:
+// With pico_telegram / pico_calendar_commands / pico_motors linked in CMakeLists.txt:
 // #include "calendar_commands.h"
+// #include "motor_manager.h"
 // #include "telegram_commands.h"
 // #include "telegram_manager.h"
 
@@ -92,6 +93,7 @@ void on_update(uint64_t now_us)
 {
     // TelegramManager::get().update(now_us);
     // CalendarCommands::get().update(now_us);
+    // MotorManager::get().update(now_us);
 }
 
 // The settings, at boot and on every save. Your own: config.get_string("$.app.city", city, sizeof(city));
@@ -99,6 +101,7 @@ void on_config_update(const JsonView& config)
 {
     // TelegramManager::get().load_config(config);
     // CalendarCommands::get().load_config(config);
+    // MotorManager::get().load_config(config);
 }
 
 void get_app_info(AppConfig *config)

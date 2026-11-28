@@ -20,6 +20,7 @@ set(APP_LIBRARIES
   pico_common
   # pico_telegram
   # pico_calendar_commands
+  # pico_motors
   )
 
 add_executable(@PROJECT_NAME@ ${APP_SOURCES})
@@ -47,6 +48,7 @@ pico_commands_add(@PROJECT_NAME@
   ${PICO_SIMPLE_CONFIG_COMMANDS}
   # ${PICO_TELEGRAM_COMMANDS}
   # ${PICO_CALENDAR_COMMANDS}
+  # ${PICO_MOTORS_COMMANDS}
   )
 
 pico_add_extra_outputs(@PROJECT_NAME@)

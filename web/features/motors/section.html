@@ -1,0 +1,78 @@
+<table>
+  <th colspan="2" data-t="cfg.motors">Motors</th>
+  <tr>
+    <td style="width: 130px;"><label for="motors_freq" data-t="cfg.motorsFreq">PWM (Hz):</label></td>
+    <td><input type="number" id="motors_freq" data-config="motors.freq" data-type="number" data-default="1000" min="10" max="100000" step="1"></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="motors_min" data-t="cfg.motorsDuty">Duty (%):</label></td>
+    <td><input type="number" id="motors_min" class="motors-short" data-config="motors.min" data-type="number" data-default="0" min="0" max="100"> &ndash;
+        <input type="number" id="motors_max" class="motors-short" data-config="motors.max" data-type="number" data-default="100" min="0" max="100">
+        <div class="hint" data-t="motors.dutyHint"></div></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="motors_decay" data-t="cfg.motorsDecay">Decay:</label></td>
+    <td><select id="motors_decay" data-config="motors.decay">
+          <option value="fast" selected data-t="motors.fast">fast (coast between pulses)</option>
+          <option value="slow" data-t="motors.slow">slow (brake between pulses)</option>
+        </select></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="motors_stop" data-t="cfg.motorsStop">At rest:</label></td>
+    <td><select id="motors_stop" data-config="motors.stop">
+          <option value="coast" selected data-t="motors.coast">coast</option>
+          <option value="brake" data-t="motors.brake">brake</option>
+        </select></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="motors_timeout" data-t="cfg.motorsTimeout">Stop after (ms):</label></td>
+    <td><input type="number" id="motors_timeout" data-config="motors.timeout" data-type="number" data-default="1500" min="0" max="60000">
+        <div class="hint" data-t="motors.timeoutHint"></div></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="motors_sleep_idle" data-t="cfg.motorsSleepIdle">Sleep when idle:</label></td>
+    <td><input type="checkbox" id="motors_sleep_idle" data-config="motors.sleep_idle"></td>
+  </tr>
+</table>
+
+<!-- One row per motor, built by motors.js from config.motors.list and
+     written back into it on save. -->
+<table class="motors-list">
+  <th colspan="2" data-t="cfg.motorsList">The motors</th>
+  <tr>
+    <td colspan="2">
+      <div class="motors-scroll">
+        <table class="motors-grid" id="motors_grid">
+          <thead>
+            <tr class="motors-head">
+              <td>#</td>
+              <td data-t="motors.colName">Name</td>
+              <td data-t="motors.colMode">Driver</td>
+              <td data-t="motors.colA">IN1 / PH</td>
+              <td data-t="motors.colB">IN2 / EN</td>
+              <td data-t="motors.colSleep">Sleep</td>
+              <td data-t="motors.colRole">Role</td>
+              <td data-t="motors.colRev">Rev</td>
+              <td data-t="motors.colTest">Test</td>
+              <td></td>
+            </tr>
+          </thead>
+          <tbody id="motors_rows"></tbody>
+        </table>
+      </div>
+      <input type="button" data-t="motors.add" value="Add motor" onclick="motorsAddRow()">
+      <label for="motors_test_power" data-t="motors.testPower">Test power:</label>
+      <input type="number" id="motors_test_power" class="motors-short" value="50" min="1" max="100">%
+      <div class="hint" data-t="motors.listHint"></div>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <th colspan="2" data-t="cfg.motorsState">On the board</th>
+  <tr>
+    <td colspan="2"><pre id="motors_status" class="hint motors-status">&mdash;</pre>
+      <input type="button" data-t="motors.refresh" value="Refresh" onclick="motorsAskStatus()">
+      <input type="button" data-t="motors.stopAll" value="Stop all" onclick="motorsStopAll()"></td>
+  </tr>
+</table>

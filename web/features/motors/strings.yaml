@@ -1,0 +1,206 @@
+sub.motors:
+  cartoon: Motors
+  clean: Motors
+  xeno: Sinews
+cfg.motors:
+  cartoon: Motors
+  clean: Motor driver
+  xeno: The sinews
+cfg.motorsFreq:
+  cartoon: 'PWM (Hz):'
+  clean: PWM frequency (Hz)
+  xeno: 'Pulse (Hz):'
+cfg.motorsDuty:
+  cartoon: 'Power range (%):'
+  clean: Duty range (%)
+  xeno: 'Strength (%):'
+motors.dutyHint:
+  cartoon: The first number is where your motors just start to turn, the second the most they get.
+  clean: Duty at the lowest power, and at full power. Raise the first until the motors start at small stick moves.
+  xeno: where the sinews first stir, and the most they are given.
+cfg.motorsDecay:
+  cartoon: 'Between pulses:'
+  clean: Decay
+  xeno: 'Between beats:'
+motors.fast:
+  cartoon: coast (fast decay)
+  clean: fast (coast between pulses)
+  xeno: let go
+motors.slow:
+  cartoon: brake (slow decay)
+  clean: slow (brake between pulses)
+  xeno: hold fast
+cfg.motorsStop:
+  cartoon: 'When stopped:'
+  clean: At rest
+  xeno: 'At rest:'
+motors.coast:
+  cartoon: roll freely
+  clean: coast
+  xeno: slacken
+motors.brake:
+  cartoon: brake
+  clean: brake
+  xeno: clench
+cfg.motorsTimeout:
+  cartoon: 'Stop after (ms):'
+  clean: Stop after (ms)
+  xeno: 'Falls still after (ms):'
+motors.timeoutHint:
+  cartoon: If the board hears nothing for this long, it stops the motors. 0 never does.
+  clean: Motors stop when no drive command arrives for this long. 0 turns it off (not recommended).
+  xeno: 'with no word for this long, it stops. 0: never.'
+cfg.motorsSleepIdle:
+  cartoon: 'Sleep when idle:'
+  clean: Sleep drivers when idle
+  xeno: 'Rest when still:'
+cfg.motorsList:
+  cartoon: Your motors
+  clean: Motors
+  xeno: The sinews
+motors.colName:
+  cartoon: Name
+  clean: Name
+  xeno: Name
+motors.colMode:
+  cartoon: Driver
+  clean: Mode
+  xeno: Kind
+motors.colA:
+  cartoon: IN1 / PH
+  clean: IN1 / PH
+  xeno: IN1 / PH
+motors.colB:
+  cartoon: IN2 / EN
+  clean: IN2 / EN
+  xeno: IN2 / EN
+motors.colSleep:
+  cartoon: Sleep
+  clean: Sleep
+  xeno: Sleep
+motors.colRole:
+  cartoon: Job
+  clean: Role
+  xeno: Purpose
+motors.colRev:
+  cartoon: Flip
+  clean: Rev
+  xeno: Turn
+motors.colTest:
+  cartoon: Try
+  clean: Test
+  xeno: Stir
+motors.role_left:
+  cartoon: left side
+  clean: left
+  xeno: left
+motors.role_right:
+  cartoon: right side
+  clean: right
+  xeno: right
+motors.role_drive:
+  cartoon: drive
+  clean: drive
+  xeno: drive
+motors.role_steer:
+  cartoon: steering
+  clean: steer
+  xeno: steer
+motors.role_none:
+  cartoon: just testing
+  clean: none
+  xeno: idle
+motors.add:
+  cartoon: Add motor
+  clean: Add motor
+  xeno: Add a sinew
+motors.remove:
+  cartoon: Remove
+  clean: Remove
+  xeno: Sever
+motors.testPower:
+  cartoon: 'Try at:'
+  clean: Test power
+  xeno: 'Stir at:'
+motors.listHint:
+  cartoon: 'IN1/IN2 is DRV8833 style (and DRV8874 with PMODE high): IN1 is forward. PH/EN is DRV8874 with PMODE low. Motors on one driver chip can share its sleep pin. Left/right drive like a tank, drive/steer
+    like a car. Save, then hold ◀ ▶ to check each one turns the right way, tick Rev if not.'
+  clean: 'IN1/IN2: DRV8833, DRV8871, DRV8874/76 with PMODE high; IN1 high is forward. PH/EN: DRV8874/76 with PMODE low. Motors on one chip may share its nSLEEP pin; leave Sleep empty if it is tied high.
+    Roles: left/right mix as tank steering, drive/steer as a car. Save first, then hold ◀ ▶ to check direction and tick Rev where it is backwards.'
+  xeno: IN1/IN2 or PH/EN, as the driver wants. sinews of one chip may share its sleep pin. save, then hold ◀ ▶ to see each one stir the right way.
+motors.tooMany:
+  cartoon: Only %n motors fit.
+  clean: At most %n motors.
+  xeno: no more than %n sinews.
+motors.row:
+  cartoon: 'Motor %n: '
+  clean: 'Motor %n: '
+  xeno: 'sinew %n: '
+motors.needPin:
+  cartoon: ' needs a pin'
+  clean: ' needs a pin number'
+  xeno: ' has no pin'
+motors.noGpio:
+  cartoon: ' is not a pin on this board'
+  clean: ' is not a GPIO (0..29)'
+  xeno: ' is not a pin'
+motors.wifiPin:
+  cartoon: ' belongs to the wifi chip'
+  clean: ' is used by the wifi chip'
+  xeno: ' belongs to the radio'
+motors.samePin:
+  cartoon: both pins are the same
+  clean: both pins are the same
+  xeno: both pins are one
+motors.pinTaken:
+  cartoon: ' is already used by motor %n'
+  clean: ' is already used by motor %n'
+  xeno: ' is held by sinew %n'
+motors.sleepIsMotor:
+  cartoon: sleep pin %p is also a motor pin
+  clean: sleep pin %p is also a motor pin
+  xeno: sleep pin %p is a sinew's pin
+cfg.motorsState:
+  cartoon: Right now
+  clean: On the board
+  xeno: As it stands
+motors.refresh:
+  cartoon: Refresh
+  clean: Refresh
+  xeno: Look again
+motors.stopAll:
+  cartoon: Stop all
+  clean: Stop all
+  xeno: Still them all
+pad.title:
+  cartoon: Drive
+  clean: Drive
+  xeno: Drive
+pad.stop:
+  cartoon: Stop
+  clean: Stop
+  xeno: Halt
+pad.forward:
+  cartoon: go
+  clean: forward
+  xeno: onward
+pad.turn:
+  cartoon: turn
+  clean: turn
+  xeno: turn
+pad.speed:
+  cartoon: Speed
+  clean: Top speed
+  xeno: Haste
+pad.flipFB:
+  cartoon: flip go
+  clean: flip fwd/back
+  xeno: flip onward
+pad.flipLR:
+  cartoon: flip turn
+  clean: flip left/right
+  xeno: flip turn
+pad.noLink:
+  cartoon: no link, the board stops on its own
+  clean: no link — the board stops the motors on its own
+  xeno: 'no link: it will fall still'

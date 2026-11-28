@@ -17,6 +17,8 @@ class PicoHelper
 public:
 	static bool parse_number(std::string_view text, uint32_t& value);
 
+    static bool parse_signed(std::string_view text, int32_t& value);
+
     // Reads hex digits into out, skipping '-', true when exactly len bytes were read.
     static bool parse_hex(const char *hex, uint8_t *out, uint32_t len);
 

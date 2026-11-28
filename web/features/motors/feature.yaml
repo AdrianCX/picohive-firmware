@@ -1,0 +1,9 @@
+# Motors: DC motors on H-bridge drivers (DRV8833, DRV8874, ...), set up from the
+# page: pins, IN/IN or PH/EN, shared sleep pins, what each motor does when
+# driving. Settings: config.motors. Also a drive pad (stick, arrow keys,
+# gamepad) a board can put in one of its tabs:
+#   motors: { pad: cameraStage }     the id of the element the pad goes in
+library: pico_motors
+
+options:
+  pad: { default: "" }               # empty: no pad, only the Config section

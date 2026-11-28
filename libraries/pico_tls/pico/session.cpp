@@ -160,7 +160,34 @@ void Session::create_client_tls_config(const uint8_t *cert, size_t cert_len)
     }
 }
 
+static constexpr u16_t SEND_QUEUE_HEADROOM = 4;
+static constexpr u32_t SEND_QUEUE_SLOT_BYTES = TCP_MSS - 64;
+static constexpr u16_t TLS_RECORD_SLACK = 256;
+
 u16_t Session::send_buffer_size()
+{
+    u16_t room = send_room();
+    if (room == 0)
+    {
+        return 0;
+    }
+
+    u16_t queued = altcp_sndqueuelen(m_pcb);
+    if (queued + SEND_QUEUE_HEADROOM >= TCP_SND_QUEUELEN)
+    {
+        return 0;
+    }
+
+    if (m_tls)
+    {
+        room = (room > TLS_RECORD_SLACK) ? (u16_t)(room - TLS_RECORD_SLACK) : 0;
+    }
+
+    u32_t queue_room = (u32_t)(TCP_SND_QUEUELEN - queued - SEND_QUEUE_HEADROOM) * SEND_QUEUE_SLOT_BYTES;
+    return (queue_room < room) ? (u16_t)queue_room : room;
+}
+
+u16_t Session::send_room()
 {
     if (m_pcb == NULL)
     {
