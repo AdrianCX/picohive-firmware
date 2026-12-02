@@ -1,0 +1,40 @@
+<table>
+  <th colspan="2" data-t="cfg.battery">Battery</th>
+  <tr>
+    <td style="width: 130px;"><label data-t="battery.now">Now:</label></td>
+    <td><span id="battery_now" class="battery-status">—</span></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="battery_pin" data-t="cfg.batteryPin">ADC pin:</label></td>
+    <td><input type="number" id="battery_pin" class="battery-short" data-config="battery.pin" data-type="number" min="-1" max="28" placeholder="board">
+        <div class="hint" data-t="battery.pinHint"></div></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="battery_ratio" data-t="cfg.batteryRatio">Divider:</label></td>
+    <td><input type="number" id="battery_ratio" class="battery-short" data-config="battery.ratio" data-type="number" min="1" max="100" step="0.0001" placeholder="board">
+        <div class="hint" data-t="battery.ratioHint"></div></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="battery_cells" data-t="cfg.batteryCells">Cells:</label></td>
+    <td><input type="number" id="battery_cells" class="battery-short" data-config="battery.cells" data-type="number" min="1" max="24" placeholder="board">
+        <select id="battery_chem" data-config="battery.chem">
+          <option value="" data-t="battery.chemBoard">board default</option>
+          <option value="liion">Li-ion / LiPo</option>
+          <option value="lifepo4">LiFePO4</option>
+          <option value="nimh">NiMH</option>
+        </select></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="battery_low" data-t="cfg.batteryLow">Low at (%):</label></td>
+    <td><input type="number" id="battery_low" class="battery-short" data-config="battery.low" data-type="number" min="0" max="90" placeholder="20"></td>
+  </tr>
+  <tr>
+    <td style="width: 130px;"><label for="battery_cal" data-t="cfg.batteryCal">Calibration:</label></td>
+    <td><input type="number" id="battery_cal" class="battery-short" data-config="battery.cal" data-type="number" min="0.5" max="1.5" step="0.0001" placeholder="1.0">
+        <div class="battery-cal-row">
+          <input type="number" id="battery_measured" class="battery-short" min="0" max="100" step="0.001" placeholder="V">
+          <input type="button" data-t="battery.calibrate" value="Calibrate" onclick="batteryCalibrate()">
+        </div>
+        <div class="hint" data-t="battery.calHint"></div></td>
+  </tr>
+</table>

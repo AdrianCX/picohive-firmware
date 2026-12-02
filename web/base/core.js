@@ -27,6 +27,19 @@ function onConfigSave(fn) { CONFIG_SAVE_HOOKS.push(fn); }
 function onConfigSent(fn) { CONFIG_SENT_HOOKS.push(fn); }
 function onSubTabShown(panel, fn) { (SUBTAB_HOOKS[panel] = SUBTAB_HOOKS[panel] || []).push(fn); }
 
+async function startsNewMessage(data) {
+    var head = await data.slice(0, 64).arrayBuffer();
+    var bytes = new Uint8Array(head);
+    if (bytes.length < 5 || bytes[0] !== 0x2f || bytes[1] !== 0x72 || bytes[2] !== 0x63 || bytes[3] !== 0x2f) return false;
+    for (var i = 4; i < bytes.length; ++i) {
+        var c = bytes[i];
+        if (c === 0) return true;
+        if (!((c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) ||
+              c === 0x2f || c === 0x5f || c === 0x2d || c === 0x2e || c === 0x3d)) return false;
+    }
+    return false;
+}
+
 // --- Connection HUD ------------------------------------------------------
 // The only answer the page acts on is the config (/rc/config/read), so there is no application
 // level ack to wait for on the other commands. What the browser does give us
@@ -189,6 +202,11 @@ class WebSocketHandler {
     }
 
     async onWireMessage(data) {
+        if (this.streamIn && await startsNewMessage(data)) {
+            console.log("stream of " + this.streamIn.path + " cut short, " + this.streamIn.left + " bytes never came");
+            this.streamIn = null;
+        }
+
         // A binary streamed answer (onStreamedBlob) is kept as Blobs.
         if (this.streamIn && this.streamIn.blob) {
             this.streamIn.parts.push(data);
@@ -799,7 +817,6 @@ async function formatFilesystem() {
     var blob = new Blob(["/dbg/wipefilesystem"]);
     handler.send(blob, T("lbl.wipe"));
 }
-
 
 // Values can arrive as String objects from the config parser (always truthy, even
 // when empty) or padded with spaces/NULs by the firmware, so scrub before testing.

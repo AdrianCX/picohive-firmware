@@ -282,6 +282,39 @@ function drivepadBind() {
     });
 }
 
+var DRIVEPAD_SURFACE_REACH = 0.25;
+
+function drivepadSurface(el, active) {
+    var origin = null;
+
+    var end = function (event) {
+        if (!origin || (event && event.pointerId !== origin.id)) return;
+        origin = null;
+        drivepadCentre();
+        drivepadSend({ forward: 0, turn: 0 }, true);
+    };
+
+    el.addEventListener("pointerdown", function (event) {
+        if (origin || !drivepad.panel || !active()) return;
+        origin = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        try { el.setPointerCapture(event.pointerId); } catch (e) {}
+        drivepad.keys = {};
+        drivepad.dragging = true;
+        drivepad.x = drivepad.y = 0;
+        event.preventDefault();
+    });
+    el.addEventListener("pointermove", function (event) {
+        if (!origin || event.pointerId !== origin.id) return;
+        var reach = Math.max(40, Math.min(window.innerWidth, window.innerHeight) * DRIVEPAD_SURFACE_REACH);
+        drivepad.x = Math.max(-1, Math.min(1, (event.clientX - origin.x) / reach));
+        drivepad.y = Math.max(-1, Math.min(1, -(event.clientY - origin.y) / reach));
+        event.preventDefault();
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (name) { el.addEventListener(name, end); });
+
+    return function () { if (origin) end({ pointerId: origin.id }); };
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     if (!DRIVEPAD_IN) return;
     var host = document.getElementById(DRIVEPAD_IN);

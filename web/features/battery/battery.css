@@ -1,0 +1,21 @@
+.battery-badge { display: none; align-items: center; gap: 0.35em; font-size: 0.8rem; line-height: 1; white-space: nowrap;
+                 font-variant-numeric: tabular-nums; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.battery-badge.battery-on { display: inline-flex; }
+.battery-badge .battery-cell { position: relative; width: 1.9em; height: 0.95em; border: 2px solid currentColor;
+                               border-radius: 3px; box-sizing: border-box; }
+.battery-badge .battery-cell::after { content: ""; position: absolute; right: -5px; top: 25%; width: 3px; height: 50%;
+                                      background: currentColor; border-radius: 0 2px 2px 0; }
+.battery-badge .battery-fill { position: absolute; left: 1px; top: 1px; bottom: 1px; border-radius: 1px;
+                               background: #3fbf6f; transition: width 0.4s; }
+.battery-badge.battery-low .battery-fill { background: #e0a020; }
+.battery-badge.battery-critical .battery-fill { background: #e53935; }
+.battery-badge.battery-critical { animation: battery-blink 1s steps(2, start) infinite; }
+.battery-badge.battery-stale { opacity: 0.45; }
+@keyframes battery-blink { to { visibility: hidden; } }
+
+.masthead { position: relative; }
+.masthead .battery-badge { position: absolute; top: 0.5em; right: 0.75em; }
+
+.battery-short { width: 6em; }
+.battery-cal-row { margin-top: 0.3em; display: flex; gap: 0.4em; align-items: center; flex-wrap: wrap; }
+.battery-status { font-family: ui-monospace, 'Courier New', monospace; font-size: 0.9em; }

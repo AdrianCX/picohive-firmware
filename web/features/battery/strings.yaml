@@ -1,0 +1,68 @@
+sub.battery:
+  cartoon: Battery
+  clean: Battery
+  xeno: Blood
+cfg.battery:
+  cartoon: Battery
+  clean: Battery monitor
+  xeno: The blood
+battery.now:
+  cartoon: 'Right now:'
+  clean: 'Reading:'
+  xeno: 'It flows:'
+cfg.batteryPin:
+  cartoon: 'ADC pin:'
+  clean: 'ADC pin:'
+  xeno: 'Vein:'
+battery.pinHint:
+  cartoon: GPIO 26, 27 or 28, -1 for none. Empty keeps the board's own.
+  clean: GPIO 26–28, -1 off. Empty keeps the board default.
+  xeno: 26, 27 or 28. empty, the body decides.
+cfg.batteryRatio:
+  cartoon: 'Divider:'
+  clean: 'Divider ratio:'
+  xeno: 'Dilution:'
+battery.ratioHint:
+  cartoon: (top + bottom resistor) / bottom resistor, e.g. 100k/33k is 4.0303.
+  clean: (R_top + R_bottom) / R_bottom, e.g. 100k / 33k = 4.0303.
+  xeno: how thin the blood runs to the vein.
+cfg.batteryCells:
+  cartoon: 'Cells:'
+  clean: 'Cells in series:'
+  xeno: 'Hearts:'
+battery.chemBoard:
+  cartoon: board default
+  clean: board default
+  xeno: as born
+cfg.batteryLow:
+  cartoon: 'Low at (%):'
+  clean: 'Low warning (%):'
+  xeno: 'Faint at (%):'
+cfg.batteryCal:
+  cartoon: 'Calibration:'
+  clean: 'Calibration:'
+  xeno: 'Tuning:'
+battery.calibrate:
+  cartoon: Calibrate
+  clean: Calibrate
+  xeno: Attune
+battery.calHint:
+  cartoon: Measure the battery with a multimeter, type it in, press Calibrate, then Save.
+  clean: Type the voltage a multimeter reads across the battery, press Calibrate, then Save.
+  xeno: speak the true volts, attune, then bind.
+battery.calNeed:
+  cartoon: Type the multimeter's reading first, and wait for a reading from the board.
+  clean: Enter the measured voltage, and wait for the board's reading.
+  xeno: no true volts, or no blood yet.
+battery.calRange:
+  cartoon: That needs a calibration of %c, too far off. Check the divider and pin.
+  clean: Calibration %c is out of range (0.5–1.5). Check the divider ratio and pin.
+  xeno: '%c: too far from truth.'
+battery.calDone:
+  cartoon: Calibration %c. Press Save to keep it.
+  clean: Calibration set to %c. Save to keep it.
+  xeno: attuned at %c. bind it.
+battery.title:
+  cartoon: Battery
+  clean: Battery
+  xeno: Blood

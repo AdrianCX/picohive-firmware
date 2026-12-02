@@ -1,0 +1,4 @@
+library: pico_battery
+
+options:
+  every: { default: "10" }
